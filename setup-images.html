@@ -1,0 +1,266 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>🖼️ Image Setup Tool</title>
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    body {
+      font-family: 'Segoe UI', sans-serif;
+      background: #0b0f1a;
+      color: #e0e6f0;
+      min-height: 100vh;
+      padding: 40px 24px;
+    }
+    h1 { text-align: center; font-size: 1.8rem; margin-bottom: 8px; color: #38bdf8; }
+    .sub { text-align: center; color: #8892a6; margin-bottom: 40px; font-size: 0.95rem; }
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+      gap: 20px;
+      max-width: 1100px;
+      margin: 0 auto 40px;
+    }
+    .slot {
+      background: #131929;
+      border: 2px dashed rgba(56,189,248,0.3);
+      border-radius: 16px;
+      padding: 20px;
+      text-align: center;
+      transition: 0.3s;
+      cursor: pointer;
+    }
+    .slot:hover, .slot.drag-over { border-color: #38bdf8; background: rgba(56,189,248,0.05); }
+    .slot.done { border-color: #34d399; border-style: solid; }
+    .slot .emoji { font-size: 2.5rem; margin-bottom: 10px; display: block; }
+    .slot h3 { font-size: 0.95rem; font-weight: 700; margin-bottom: 6px; }
+    .slot p { font-size: 0.78rem; color: #8892a6; line-height: 1.5; }
+    .slot .filename {
+      display: inline-block;
+      margin-top: 8px;
+      background: rgba(56,189,248,0.1);
+      border: 1px solid rgba(56,189,248,0.2);
+      color: #38bdf8;
+      font-size: 0.72rem;
+      padding: 3px 10px;
+      border-radius: 999px;
+      font-family: monospace;
+    }
+    .slot img { width: 100%; height: 140px; object-fit: cover; border-radius: 10px; margin-bottom: 10px; display: none; }
+    .slot.done img { display: block; }
+    .slot .status {
+      font-size: 0.8rem;
+      font-weight: 700;
+      margin-top: 10px;
+    }
+    .slot.done .status { color: #34d399; }
+    .slot:not(.done) .status { color: #8892a6; }
+    input[type="file"] { display: none; }
+
+    #generateBtn {
+      display: block;
+      margin: 0 auto 20px;
+      padding: 16px 48px;
+      background: linear-gradient(135deg, #38bdf8, #818cf8);
+      color: #fff;
+      font-size: 1.1rem;
+      font-weight: 700;
+      border: none;
+      border-radius: 999px;
+      cursor: pointer;
+      transition: 0.3s;
+    }
+    #generateBtn:hover { transform: translateY(-2px); box-shadow: 0 6px 24px rgba(56,189,248,0.3); }
+    #status {
+      text-align: center;
+      font-size: 0.9rem;
+      color: #34d399;
+      margin-top: 10px;
+      min-height: 24px;
+    }
+    .instructions {
+      max-width: 700px;
+      margin: 30px auto 0;
+      background: rgba(56,189,248,0.05);
+      border: 1px solid rgba(56,189,248,0.2);
+      border-radius: 14px;
+      padding: 20px 24px;
+      font-size: 0.88rem;
+      color: #8892a6;
+      line-height: 1.7;
+    }
+    .instructions strong { color: #e0e6f0; }
+    ol { padding-left: 20px; }
+    ol li { margin-bottom: 6px; }
+  </style>
+</head>
+<body>
+
+<h1>📸 Image Setup Tool</h1>
+<p class="sub">Click each card below → select the correct photo → click "Generate & Save"</p>
+
+<div class="grid" id="slotsGrid"></div>
+
+<button id="generateBtn">⚡ Generate images-data.js</button>
+<div id="status"></div>
+
+<div class="instructions">
+  <strong>How to use:</strong>
+  <ol>
+    <li>Click each card and select the matching photo from your computer</li>
+    <li>Once all photos are selected (cards turn green), click <strong>"Generate images-data.js"</strong></li>
+    <li>A file <code>images-data.js</code> will be downloaded — place it in this folder</li>
+    <li>Open <strong>index.html</strong> — all images will load automatically!</li>
+  </ol>
+</div>
+
+<script>
+const slots = [
+  {
+    key: 'dashboard-day',
+    emoji: '🌞',
+    title: 'Daytime Dashboard',
+    desc: 'Fuel economy 21.1 km/l · Range 503 km · 31°C · Odometer 24,110 km'
+  },
+  {
+    key: 'dashboard-night',
+    emoji: '🌙',
+    title: 'Night Drive Dashboard',
+    desc: 'Fuel economy 18.2 km/l · Range 600 km · HUD visible · Highway at night'
+  },
+  {
+    key: 'dashboard-blue',
+    emoji: '🔵',
+    title: 'Blue-Lit Dashboard',
+    desc: 'Fuel economy 10.7 km/l · Range 467 km · 30°C · ~100 km/h · Blue cluster'
+  },
+  {
+    key: 'engine-hybrid',
+    emoji: '⚡',
+    title: 'Hybrid Engine Bay',
+    desc: 'Green battery cables visible · 48V mild hybrid system'
+  },
+  {
+    key: 'engine-crdi',
+    emoji: '🛢️',
+    title: 'CRDi 16V Diesel Engine',
+    desc: 'Common Rail diesel · "CRDi 16V" visible on engine cover'
+  },
+  {
+    key: 'engine-maruti',
+    emoji: '⛽',
+    title: 'Maruti Engine (View 1)',
+    desc: 'Maruti Suzuki petrol engine · silver/white car'
+  },
+  {
+    key: 'engine-maruti2',
+    emoji: '🔩',
+    title: 'Maruti Engine (View 2)',
+    desc: 'Second petrol engine photo · same Maruti variant'
+  }
+];
+
+const data = {};
+const grid = document.getElementById('slotsGrid');
+
+slots.forEach(slot => {
+  const div = document.createElement('div');
+  div.className = 'slot';
+  div.id = 'slot-' + slot.key;
+  div.innerHTML = `
+    <img id="preview-${slot.key}" src="" alt="" />
+    <span class="emoji">${slot.emoji}</span>
+    <h3>${slot.title}</h3>
+    <p>${slot.desc}</p>
+    <span class="filename">images/${slot.key}.jpg</span>
+    <p class="status" id="st-${slot.key}">⬜ Not selected</p>
+    <input type="file" id="file-${slot.key}" accept="image/*" />
+  `;
+  grid.appendChild(div);
+
+  // Click to open file picker
+  div.addEventListener('click', () => {
+    document.getElementById('file-' + slot.key).click();
+  });
+
+  // Drag & drop
+  div.addEventListener('dragover', e => { e.preventDefault(); div.classList.add('drag-over'); });
+  div.addEventListener('dragleave', () => div.classList.remove('drag-over'));
+  div.addEventListener('drop', e => {
+    e.preventDefault();
+    div.classList.remove('drag-over');
+    const file = e.dataTransfer.files[0];
+    if (file) handleFile(slot.key, file);
+  });
+
+  // File input change
+  document.getElementById('file-' + slot.key).addEventListener('change', e => {
+    if (e.target.files[0]) handleFile(slot.key, e.target.files[0]);
+  });
+});
+
+function handleFile(key, file) {
+  const reader = new FileReader();
+  reader.onload = e => {
+    const b64 = e.target.result;
+    data[key] = b64;
+
+    // Update UI
+    const slot = document.getElementById('slot-' + key);
+    slot.classList.add('done');
+    const preview = document.getElementById('preview-' + key);
+    preview.src = b64;
+
+    document.getElementById('st-' + key).textContent = '✅ ' + file.name;
+    document.querySelector('#slot-' + key + ' .emoji').style.display = 'none';
+
+    updateButton();
+  };
+  reader.readAsDataURL(file);
+}
+
+function updateButton() {
+  const done = Object.keys(data).length;
+  document.getElementById('generateBtn').textContent = `⚡ Generate images-data.js (${done}/${slots.length} ready)`;
+}
+
+document.getElementById('generateBtn').addEventListener('click', () => {
+  if (Object.keys(data).length === 0) {
+    document.getElementById('status').textContent = '⚠️ Please select at least one image first!';
+    document.getElementById('status').style.color = '#f87171';
+    return;
+  }
+
+  // Generate JS file content
+  let js = '// AUTO-GENERATED by setup-images.html — do not edit manually\n';
+  js += '// This file embeds images as base64 so no server is needed\n\n';
+  js += 'const IMAGE_DATA = {\n';
+  slots.forEach(slot => {
+    if (data[slot.key]) {
+      js += `  '${slot.key}': '${data[slot.key]}',\n`;
+    }
+  });
+  js += '};\n\n';
+  js += `// Auto-apply images to all rw-img-wrap img elements\n`;
+  js += `document.addEventListener('DOMContentLoaded', () => {\n`;
+  js += `  document.querySelectorAll('.rw-img-wrap img').forEach(img => {\n`;
+  js += `    const src = img.getAttribute('src');\n`;
+  js += `    if (!src) return;\n`;
+  js += `    const key = src.replace('images/', '').replace(/\\.(jpg|jpeg|png|webp)$/i, '');\n`;
+  js += `    if (IMAGE_DATA[key]) img.src = IMAGE_DATA[key];\n`;
+  js += `  });\n`;
+  js += `});\n`;
+
+  // Download it
+  const blob = new Blob([js], { type: 'text/javascript' });
+  const a = document.createElement('a');
+  a.href = URL.createObjectURL(blob);
+  a.download = 'images-data.js';
+  a.click();
+
+  document.getElementById('status').textContent = `✅ images-data.js downloaded! Place it in the project folder, then open index.html`;
+  document.getElementById('status').style.color = '#34d399';
+});
+</script>
+</body>
+</html>
