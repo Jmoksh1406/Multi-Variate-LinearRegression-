@@ -648,6 +648,7 @@ a { color: var(--accent); text-decoration: none; }
 }
 
 .result-card { animation-delay: 0.15s; }
+<<<<<<< HEAD
 
 /* ---------- REAL WORLD DATA ---------- */
 .realworld-section {
@@ -818,3 +819,5 @@ a { color: var(--accent); text-decoration: none; }
 
 .rw-insight-text strong { color: var(--text); }
 .rw-insight-text em { color: var(--accent); font-style: normal; font-weight: 600; }
+=======
+>>>>>>> 35e57ef27f7df5dfafcbcca992f03868917d2dae
