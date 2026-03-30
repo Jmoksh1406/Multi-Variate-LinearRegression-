@@ -245,12 +245,181 @@
     </div>
   </section>
 
+<<<<<<< HEAD
+  <!-- ===================== REAL WORLD DATA ===================== -->
+  <section class="section realworld-section" id="realworld">
+    <h2 class="section-title">📸 Real World Data</h2>
+    <p class="section-desc">
+      These are actual on-road snapshots captured during real drives — the same
+      variables our model uses (fuel economy, speed, engine type) are visible right
+      on the dashboards and under the hood.
+    </p>
+
+    <!-- Dashboard readings row -->
+    <div class="rw-category">
+      <h3 class="rw-category-title">🖥️ Dashboard Fuel Economy Readings</h3>
+      <div class="rw-grid rw-grid-3">
+        <div class="rw-card">
+          <div class="rw-img-wrap">
+            <img src="images/dashboard-day.png" alt="Daytime dashboard showing 21.1 km/l fuel economy, 503 km range at 31°C" />
+            <div class="rw-overlay">
+              <span class="rw-tag">21.1 km/l avg</span>
+            </div>
+          </div>
+          <div class="rw-caption">
+            <h4>Daytime Highway Run</h4>
+            <p>Fuel economy: <strong>21.1 km/l</strong> · Range: <strong>503 km</strong> · Temp: <strong>31°C</strong> · Odometer: 24,110 km</p>
+            <div class="rw-stats">
+              <span class="rw-stat">⛽ 21.1 km/l</span>
+              <span class="rw-stat">🌡️ 31°C</span>
+              <span class="rw-stat">📍 503 km</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="rw-card">
+          <div class="rw-img-wrap">
+            <img src="images/dashboard-night.png" alt="Night driving dashboard showing 18.2 km/l average fuel economy and 600 km range" />
+            <div class="rw-overlay">
+              <span class="rw-tag">18.2 km/l avg</span>
+            </div>
+          </div>
+          <div class="rw-caption">
+            <h4>Night Highway Drive</h4>
+            <p>Fuel economy: <strong>18.2 km/l</strong> · Range: <strong>600 km</strong> · HUD active · 21°C ambient</p>
+            <div class="rw-stats">
+              <span class="rw-stat">⛽ 18.2 km/l</span>
+              <span class="rw-stat">🌡️ 21°C</span>
+              <span class="rw-stat">📍 600 km</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="rw-card">
+          <div class="rw-img-wrap">
+            <img src="images/dashboard-blue.webp" alt="Blue-lit dashboard showing 10.7 km/l average fuel economy, 467 km range at 30°C" />
+            <div class="rw-overlay">
+              <span class="rw-tag">10.7 km/l avg</span>
+            </div>
+          </div>
+          <div class="rw-caption">
+            <h4>City Drive — Blue Cluster</h4>
+            <p>Fuel economy: <strong>10.7 km/l</strong> · Range: <strong>467 km</strong> · Temp: <strong>30°C</strong> · ~100 km/h indicated</p>
+            <div class="rw-stats">
+              <span class="rw-stat">⛽ 10.7 km/l</span>
+              <span class="rw-stat">🌡️ 30°C</span>
+              <span class="rw-stat">📍 467 km</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Engine bay row -->
+    <div class="rw-category">
+      <h3 class="rw-category-title">🔧 Engine Configurations</h3>
+      <div class="rw-grid rw-grid-3">
+        <div class="rw-card">
+          <div class="rw-img-wrap">
+            <img src="images/engine-hybrid.avif" alt="Hybrid vehicle engine bay with green battery cables visible" />
+            <div class="rw-overlay">
+              <span class="rw-tag rw-tag-green">Hybrid</span>
+            </div>
+          </div>
+          <div class="rw-caption">
+            <h4>Mild Hybrid Engine</h4>
+            <p>Visible 48V battery system (green cables). Lower base emissions due to electric assist at low speeds.</p>
+            <div class="rw-stats">
+              <span class="rw-stat rw-stat-green">⚡ Hybrid</span>
+              <span class="rw-stat">🔋 48V assist</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="rw-card">
+          <div class="rw-img-wrap">
+            <img src="images/engine-crdi.jpg" alt="CRDi 16V diesel engine bay" />
+            <div class="rw-overlay">
+              <span class="rw-tag rw-tag-amber">Diesel</span>
+            </div>
+          </div>
+          <div class="rw-caption">
+            <h4>CRDi 16V Diesel Engine</h4>
+            <p>Common Rail Direct Injection diesel — high torque, higher NOx & CO₂ output. A key variable in our model.</p>
+            <div class="rw-stats">
+              <span class="rw-stat rw-stat-amber">🛢️ Diesel</span>
+              <span class="rw-stat">⚙️ CRDi 16V</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="rw-card">
+          <div class="rw-img-wrap">
+            <img src="images/engine-maruti.jpeg" alt="Maruti Suzuki petrol engine bay" />
+            <div class="rw-overlay">
+              <span class="rw-tag rw-tag-blue">Petrol</span>
+            </div>
+          </div>
+          <div class="rw-caption">
+            <h4>Petrol Engine (Maruti)</h4>
+            <p>Naturally aspirated petrol engine — moderate emissions, lower torque. Fuel type directly shifts predicted CO₂.</p>
+            <div class="rw-stats">
+              <span class="rw-stat rw-stat-blue">⛽ Petrol</span>
+              <span class="rw-stat">🔩 NA Engine</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="rw-card">
+          <div class="rw-img-wrap">
+            <img src="images/engine-maruti2.avif" alt="Second Maruti Suzuki engine bay view" />
+            <div class="rw-overlay">
+              <span class="rw-tag rw-tag-blue">Petrol</span>
+            </div>
+          </div>
+          <div class="rw-caption">
+            <h4>Petrol Engine — Detail View</h4>
+            <p>Another angle of a Maruti petrol engine — same fuel type, different variant. Consistent CO₂ impact in the model.</p>
+            <div class="rw-stats">
+              <span class="rw-stat rw-stat-blue">⛽ Petrol</span>
+              <span class="rw-stat">🔩 Variant 2</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Insight box -->
+    <div class="rw-insight">
+      <div class="rw-insight-icon">💡</div>
+      <div class="rw-insight-text">
+        <strong>How these connect to our model:</strong> The fuel economy readings on the dashboards
+        directly reflect CO₂ output — lower km/l = more fuel burned = more emissions. The engine type
+        (diesel vs. petrol vs. hybrid) is our model's <em>fuel factor</em> variable: diesel adds +45 g/km,
+        petrol +30 g/km, and hybrid/electric contributes 0. These real photos validate why fuel type and
+        engine size are the strongest predictors in our regression.
+      </div>
+    </div>
+  </section>
+
+=======
+>>>>>>> 35e57ef27f7df5dfafcbcca992f03868917d2dae
   <!-- ===================== FOOTER ===================== -->
   <footer class="footer">
     <p>Mathematics Experiential Learning Project &middot; Multi-Variate Predictive Modeling</p>
     <p class="small">Built with HTML, CSS &amp; JavaScript &middot; Chart.js for visualisation</p>
   </footer>
 
+<<<<<<< HEAD
+  <script>
+    // Load embedded images if images-data.js exists (generated by setup-images.html)
+    var s = document.createElement('script');
+    s.src = 'images-data.js';
+    s.onerror = function(){}; // silent fail if file not yet generated
+    document.head.appendChild(s);
+  </script>
+=======
+>>>>>>> 35e57ef27f7df5dfafcbcca992f03868917d2dae
   <script src="script.js"></script>
 </body>
 </html>
