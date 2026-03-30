@@ -1,0 +1,256 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Multi-Variate Predictive Modeling – Industrial Vehicle Emissions</title>
+  <meta name="description" content="Interactive multivariate linear regression model for predicting industrial vehicle CO₂ emissions. Mathematics Experiential Learning Project." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet" />
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <!-- ===================== HERO ===================== -->
+  <header class="hero">
+    <div class="hero-glow"></div>
+    <span class="hero-badge">Mathematics Experiential Learning</span>
+    <h1>Multi-Variate Predictive Modeling<br /><span class="highlight">Industrial Vehicle Emissions</span></h1>
+    <p class="hero-sub">
+      Explore how multivariate linear regression can predict CO₂ emissions from
+      industrial vehicles — adjust the inputs and watch the math in action.
+    </p>
+    <a href="#predictor" class="cta-btn">Try the Predictor ↓</a>
+  </header>
+
+  <!-- ===================== PREDICTOR ===================== -->
+  <section id="predictor" class="section predictor-section">
+    <h2 class="section-title">🔬 Emission Predictor</h2>
+    <p class="section-desc">Adjust the parameters below and hit <strong>Predict</strong> to see the estimated CO₂ output.</p>
+
+    <div class="predictor-grid">
+      <!-- INPUT CARD -->
+      <div class="card input-card">
+        <h3>Input Parameters</h3>
+
+        <div class="field">
+          <label for="engineSize">Engine Size <span class="unit">(litres)</span></label>
+          <input type="range" id="engineSize" min="1" max="20" step="0.1" value="5" />
+          <output id="engineSizeVal">5.0</output>
+        </div>
+
+        <div class="field">
+          <label for="speed">Vehicle Speed <span class="unit">(km/h)</span></label>
+          <input type="range" id="speed" min="0" max="180" step="1" value="60" />
+          <output id="speedVal">60</output>
+        </div>
+
+        <div class="field">
+          <label for="load">Load Weight <span class="unit">(kg)</span></label>
+          <input type="range" id="load" min="0" max="50000" step="100" value="10000" />
+          <output id="loadVal">10000</output>
+        </div>
+
+        <div class="field">
+          <label for="fuel">Fuel Type</label>
+          <select id="fuel">
+            <option value="petrol">Petrol</option>
+            <option value="diesel" selected>Diesel</option>
+            <option value="electric">Electric</option>
+          </select>
+        </div>
+
+        <div class="field">
+          <label for="temp">Ambient Temperature <span class="unit">(°C)</span></label>
+          <input type="range" id="temp" min="-10" max="50" step="1" value="25" />
+          <output id="tempVal">25</output>
+        </div>
+
+        <button id="predictBtn" class="predict-btn">⚡ Predict Emission</button>
+      </div>
+
+      <!-- RESULT CARD -->
+      <div class="card result-card" id="resultCard">
+        <h3>Prediction Result</h3>
+        <div class="result-placeholder" id="resultPlaceholder">
+          <span class="placeholder-icon">📊</span>
+          <p>Adjust inputs &amp; click <strong>Predict</strong></p>
+        </div>
+        <div class="result-content hidden" id="resultContent">
+          <div class="emission-value">
+            <span class="label">Predicted CO₂ Emission</span>
+            <span class="value" id="emissionValue">—</span>
+            <span class="unit-label">g / km</span>
+          </div>
+          <div id="levelBadge" class="level-badge">—</div>
+          <p class="interpretation" id="interpretation"></p>
+
+          <div class="formula-box">
+            <h4>Formula Used</h4>
+            <code id="formulaDisplay"></code>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================== CHART ===================== -->
+  <section class="section chart-section">
+    <h2 class="section-title">📈 Emission vs. Speed Curve</h2>
+    <p class="section-desc">This chart shows how predicted emissions change as vehicle speed varies, with all other inputs held constant.</p>
+    <div class="chart-wrapper">
+      <canvas id="emissionChart"></canvas>
+    </div>
+  </section>
+
+  <!-- ===================== NULL HYPOTHESIS ===================== -->
+  <section class="section hypothesis-section">
+    <h2 class="section-title">🧪 Null Hypothesis Testing</h2>
+    <p class="section-desc">
+      In regression analysis we must ask: <em>"Does each predictor truly affect emissions, or could the
+      observed relationship be due to random chance?"</em> — that is exactly what <strong>hypothesis testing</strong> answers.
+    </p>
+
+    <div class="theory-grid">
+      <!-- Explanation card -->
+      <div class="card theory-card wide">
+        <h3>What is the Null Hypothesis?</h3>
+        <p>
+          For every coefficient <strong>βᵢ</strong> in our regression model, we define two competing claims:
+        </p>
+        <div class="hypothesis-pair">
+          <div class="h-box h0">
+            <span class="h-tag">H₀ (Null)</span>
+            <span class="h-text">βᵢ = 0 — The predictor has <strong>no effect</strong> on emissions.</span>
+          </div>
+          <div class="h-box h1">
+            <span class="h-tag">H₁ (Alternative)</span>
+            <span class="h-text">βᵢ ≠ 0 — The predictor <strong>does affect</strong> emissions.</span>
+          </div>
+        </div>
+        <p>
+          We use a <strong>t-test</strong> to evaluate each coefficient. The test statistic is:
+        </p>
+        <div class="math-block">
+          t = βᵢ / SE(βᵢ)
+        </div>
+        <p>
+          where <strong>SE(βᵢ)</strong> is the standard error of the coefficient. A large |t| value
+          (typically |t| &gt; 2) means the coefficient is <strong>statistically significant</strong> —
+          we reject H₀. The corresponding <strong>p-value</strong> tells us the probability of
+          observing such a result if H₀ were true. Convention: <em>p &lt; 0.05 → reject H₀</em>.
+        </p>
+      </div>
+
+      <!-- Interactive test card -->
+      <div class="card theory-card wide">
+        <h3>Interactive Hypothesis Test — Our Model's Coefficients</h3>
+        <p>Below is a simulated t-test for each predictor, using realistic standard errors.
+           Click <strong>"Run Hypothesis Test"</strong> to see the results.</p>
+
+        <button id="runHypothesisBtn" class="predict-btn" style="max-width:360px;margin:20px auto;display:block">
+          🧪 Run Hypothesis Test
+        </button>
+
+        <div id="hypothesisResults" class="hypothesis-results hidden">
+          <!-- filled by JS -->
+        </div>
+
+        <div id="hypothesisVerdict" class="hypothesis-verdict hidden">
+          <!-- filled by JS -->
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================== THEORY ===================== -->
+  <section class="section theory-section">
+    <h2 class="section-title">📚 Understanding the Model</h2>
+
+    <div class="theory-grid">
+      <div class="card theory-card">
+        <h3>What is Multivariate Linear Regression?</h3>
+        <p>
+          Multivariate linear regression is an extension of simple linear regression
+          that uses <strong>multiple independent variables</strong> (predictors) to
+          predict one dependent variable (outcome).
+        </p>
+        <p>The general form is:</p>
+        <div class="math-block">
+          Y = β₀ + β₁X₁ + β₂X₂ + β₃X₃ + … + βₙXₙ + ε
+        </div>
+        <ul>
+          <li><strong>Y</strong> — Predicted value (CO₂ emission)</li>
+          <li><strong>β₀</strong> — Intercept (baseline emission)</li>
+          <li><strong>β₁…βₙ</strong> — Coefficients (weight of each predictor)</li>
+          <li><strong>X₁…Xₙ</strong> — Input variables (engine size, speed, etc.)</li>
+          <li><strong>ε</strong> — Error term (random noise)</li>
+        </ul>
+      </div>
+
+      <div class="card theory-card">
+        <h3>Our Model's Coefficients</h3>
+        <table class="coeff-table">
+          <thead>
+            <tr><th>Term</th><th>Symbol</th><th>Value</th><th>Meaning</th></tr>
+          </thead>
+          <tbody>
+            <tr><td>Intercept</td><td>β₀</td><td>20.0</td><td>Base emission when all inputs are zero</td></tr>
+            <tr><td>Engine Size</td><td>β₁</td><td>14.0</td><td>Each extra litre adds ~14 g/km</td></tr>
+            <tr><td>Speed</td><td>β₂</td><td>0.65</td><td>Each km/h adds ~0.65 g/km</td></tr>
+            <tr><td>Load Weight</td><td>β₃</td><td>0.0018</td><td>Each kg adds ~0.0018 g/km</td></tr>
+            <tr><td>Temperature</td><td>β₄</td><td>0.4</td><td>Each °C adds ~0.4 g/km</td></tr>
+            <tr><td colspan="4" style="text-align:left;padding-top:10px">
+              <strong>Fuel Factor:</strong> Petrol → +30, Diesel → +45, Electric → 0
+            </td></tr>
+          </tbody>
+        </table>
+        <p class="note">
+          These are <em>illustrative</em> coefficients chosen to mimic realistic
+          vehicle emission behaviour. In practice, coefficients are determined through
+          <strong>least-squares fitting</strong> on real data sets.
+        </p>
+      </div>
+
+      <div class="card theory-card wide">
+        <h3>🌍 Real-World Application — Pollution Control</h3>
+        <p>
+          Governments and environmental agencies use predictive models like this one to:
+        </p>
+        <ul class="use-cases">
+          <li>
+            <strong>Set emission standards</strong> — Regulatory bodies (e.g., EPA, BS-VI)
+            define maximum permissible emissions for different vehicle classes. Regression
+            models help simulate how design changes affect compliance.
+          </li>
+          <li>
+            <strong>Optimise fleet management</strong> — Logistics companies model
+            emissions across thousands of trucks to find the best combination of load,
+            speed and route that minimises carbon output.
+          </li>
+          <li>
+            <strong>Urban air-quality forecasting</strong> — City planners combine
+            traffic-flow data with emission models to predict pollution hotspots and
+            plan green corridors.
+          </li>
+          <li>
+            <strong>Incentivise clean energy</strong> — By quantifying the emission
+            difference between diesel and electric vehicles, policymakers can design
+            targeted subsidies and carbon credits.
+          </li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================== FOOTER ===================== -->
+  <footer class="footer">
+    <p>Mathematics Experiential Learning Project &middot; Multi-Variate Predictive Modeling</p>
+    <p class="small">Built with HTML, CSS &amp; JavaScript &middot; Chart.js for visualisation</p>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
